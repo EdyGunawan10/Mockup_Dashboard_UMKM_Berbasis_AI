@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard UMKM - AI Prediksi Stok</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Dashboard UMKM Toko Sembako</h1>
+    <p>Prediksi Permintaan & Rekomendasi Restock Berbasis AI</p>
+</header>
+
+<div class="container">
+
+    <section class="card">
+        <h2>Input Data Penjualan</h2>
+
+        <label>Nama Produk</label>
+        <input type="text" id="produk" placeholder="Contoh: Beras">
+
+        <label>Jumlah</label>
+        <div class="inline">
+            <input type="number" id="jumlah" placeholder="Contoh: 5">
+            <select id="satuan">
+                <option value="kg">kg</option>
+                <option value="pcs">pcs</option>
+                 <option value="liter">liter</option>
+            </select>
+        </div>
+
+        <label>Stok Awal</label>
+        <div class="inline">
+            <input type="number" id="stokAwal" placeholder="Contoh: 50">
+            <select id="satuanStok">
+                <option value="kg">kg</option>
+                <option value="pcs">pcs</option>
+                 <option value="liter">liter</option>
+            </select>
+        </div>
+
+        <label>Tanggal Transaksi</label>
+        <input type="date" id="tanggal">
+
+        <button onclick="simpanTransaksi()">Simpan Transaksi</button>
+    </section>
+
+    <section class="card">
+        <h2>Riwayat Transaksi</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Produk</th>
+                    <th>Jumlah</th>
+                    <th>Satuan</th>
+                    <th>Tanggal</th>
+                </tr>
+            </thead>
+            <tbody id="tabelData"></tbody>
+        </table>
+    </section>
+
+    <section class="card">
+        <h2>Analisis AI & Notifikasi</h2>
+        <div class="result" id="hasilAI">
+            <p>Belum ada analisis.</p>
+        </div>
+        <button onclick="jalankanAI()">Jalankan Analisis AI</button>
+    </section>
+
+</div>
+
+<footer>
+    <p>Sistem Informasi UMKM © 2025</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
